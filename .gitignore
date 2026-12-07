@@ -1,0 +1,19 @@
+# Ambiente
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Office (archivos temporales de PowerPoint)
+~$*
+
+# Resultados regenerables del notebook
+resultados/
