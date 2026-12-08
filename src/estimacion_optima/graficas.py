@@ -1,35 +1,35 @@
-"""Estilo común de las gráficas del notebook."""
+"""Estilo común de las gráficas (plotly) del notebook."""
 
-import matplotlib as mpl
+import plotly.graph_objects as go
+import plotly.io as pio
 
-# Tres primeros colores categóricos de una paleta validada para daltonismo.
-AZUL, NARANJA, AQUA = "#257de0", "#f47230", "#00b894"
-SERIES = [AZUL, NARANJA, AQUA]
+# Primeros colores categóricos de una paleta validada para daltonismo.
+AZUL, NARANJA, AQUA, MORADO = "#257de0", "#f47230", "#00b894", "#8e5cd9"
+SERIES = [AZUL, NARANJA, AQUA, MORADO]
 TEXTO, TEXTO_2, REJILLA = "#191919", "#666666", "#e6e6e6"
+AZULES = [[0, "#eaf2fc"], [1, "#0b4c96"]]                         # secuencial (magnitud)
+DIVERGENTE = [[0, AZUL], [0.5, "#f2f2f2"], [1, NARANJA]]           # divergente (signo)
 
 
-def aplicar_estilo():
-    mpl.rcParams.update({
-        "figure.dpi": 110,
-        "figure.facecolor": "white",
-        "axes.facecolor": "white",
-        "axes.edgecolor": REJILLA,
-        "axes.labelcolor": TEXTO_2,
-        "axes.titlecolor": TEXTO,
-        "axes.titlesize": 12,
-        "axes.titleweight": "bold",
-        "axes.titlelocation": "left",
-        "axes.grid": True,
-        "axes.axisbelow": True,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.prop_cycle": mpl.cycler(color=SERIES),
-        "grid.color": REJILLA,
-        "grid.linewidth": 0.8,
-        "xtick.color": TEXTO_2,
-        "ytick.color": TEXTO_2,
-        "lines.linewidth": 2,
-        "lines.markersize": 6,
-        "legend.frameon": False,
-        "font.size": 10,
-    })
+def aplicar_estilo(renderer: str = "plotly_mimetype"):
+    """Registra la plantilla ``eo`` y la deja como predeterminada.
+
+    ``plotly_mimetype`` guarda cada figura como JSON interactivo, que JupyterLab
+    (extensión incluida en el paquete plotly) y VS Code muestran directamente.
+    """
+    plantilla = go.layout.Template(pio.templates["simple_white"])
+    plantilla.layout.update(
+        colorway=SERIES,
+        font=dict(family="Arial, sans-serif", size=13, color=TEXTO),
+        title=dict(x=0.0, xanchor="left", font=dict(size=16, color=TEXTO)),
+        margin=dict(l=70, r=30, t=70, b=60),
+        hoverlabel=dict(bgcolor="white", font_size=12),
+        legend=dict(bgcolor="rgba(0,0,0,0)"),
+    )
+    for eje in ("xaxis", "yaxis"):
+        plantilla.layout[eje].update(showgrid=True, gridcolor=REJILLA, linecolor=REJILLA,
+                                     tickcolor=REJILLA, title_font=dict(color=TEXTO_2),
+                                     tickfont=dict(color=TEXTO_2), zeroline=False)
+    pio.templates["eo"] = plantilla
+    pio.templates.default = "eo"
+    pio.renderers.default = renderer

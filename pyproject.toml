@@ -1,17 +1,17 @@
 [project]
 name = "estimacion-optima-obesidad"
 version = "0.1.0"
-description = "Optimización de hiperparámetros de una regresión logística multinomial con elastic net para clasificar niveles de obesidad."
+description = "Optimización de hiperparámetros de una regresión logística multinomial con elastic net para clasificar niveles de peso corporal (IMC)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "cvxpy>=1.6",
     "ipykernel>=6.29",
     "jupyterlab>=4.3",
-    "matplotlib>=3.9",
     "nbconvert>=7.16",
     "numpy>=2.0",
     "optuna>=4.0",
     "pandas>=2.2",
+    "plotly>=7.2.0",
     "scikit-learn>=1.6",
     "scipy>=1.14",
 ]
